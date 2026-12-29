@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Screening System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Resume Screening System</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Upload Resume</label>
+        <input type="file" name="resume"
+               accept=".pdf" required>
+
+        <label>Job Description</label>
+        <textarea name="job" rows="5"
+                  required></textarea>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
+    </form>
+
+    {% if score is not none %}
+
+        <h2>Results</h2>
+
+        <h3>Similarity Score: {{ score }}%</h3>
+
+        <p>Matched Skills:
+            {{ matched | join(", ") }}
+        </p>
+
+        <p>Missing Skills:
+            {{ missing | join(", ") }}
+        </p>
+
+    {% endif %}
+</div>
+
+</body>
+</html>
